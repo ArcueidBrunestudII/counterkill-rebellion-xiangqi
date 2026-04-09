@@ -1,0 +1,29 @@
+{
+  "name": "xiangqi-online-tables",
+  "description": "Online xiangqi variant with counterkill and rebellion mechanics.",
+  "type": "module",
+  "homepage": "https://xiangqi.dimstar.me/",
+  "author": {
+    "name": "Zhenzhong Wang",
+    "url": "https://dimstar.me/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArcueidBrunestudII/counterkill-rebellion-xiangqi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ArcueidBrunestudII/counterkill-rebellion-xiangqi/issues"
+  },
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "xiangqi",
+    "board-game",
+    "nodejs",
+    "multiplayer",
+    "online-game"
+  ],
+  "scripts": {
+    "start": "node server.mjs 8123",
+    "test": "node --test"
+  }
+}

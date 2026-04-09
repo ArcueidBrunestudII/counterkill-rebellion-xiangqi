@@ -1,0 +1,8 @@
+.deploy/
+.node-cache/
+.tmp/
+node_modules/
+coverage/
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反杀反叛象棋 Online</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Online Tables</p>
+        <h1>反杀反叛象棋</h1>
+        <p class="header-copy">
+          固定桌数的线上双人模式。进入大厅后先选座位，双方都准备好以后随机决定谁执红先行，对局结束会自动返回大厅。
+        </p>
+      </div>
+      <div class="turn-chip" id="turn-indicator">连接中…</div>
+    </header>
+
+    <main class="layout">
+      <div class="content-stack">
+        <section class="board-panel" id="lobby-view">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Lobby</p>
+              <h2>在线大厅</h2>
+              <p class="section-copy">先填昵称，再挑一张空位桌子入座。</p>
+            </div>
+          </div>
+
+          <div class="identity-card">
+            <label class="field-label" for="nickname-input">昵称</label>
+            <div class="field-row">
+              <input
+                id="nickname-input"
+                class="field-input"
+                type="text"
+                maxlength="18"
+                placeholder="例如：阿青"
+                autocomplete="nickname"
+              >
+              <button type="button" class="action-button" id="save-nickname">保存昵称</button>
+            </div>
+            <p class="field-hint" id="lobby-hint">大厅会实时刷新，空位可直接加入。</p>
+          </div>
+
+          <div class="table-grid" id="tables-grid"></div>
+        </section>
+
+        <section class="board-panel is-hidden" id="room-view">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Table</p>
+              <h2 id="room-title">开局准备</h2>
+              <p class="section-copy" id="room-status">等待两位玩家都准备好。</p>
+            </div>
+            <div class="board-actions">
+              <button type="button" class="action-button action-button--ghost" id="leave-button">离开桌子</button>
+              <button type="button" class="action-button" id="ready-button">准备开局</button>
+            </div>
+          </div>
+
+          <div class="room-seats" id="room-seats"></div>
+        </section>
+
+        <section class="board-panel is-hidden" id="game-view">
+          <div class="board-meta">
+            <div>
+              <p class="panel-kicker">Match</p>
+              <h2 id="game-title">在线对局</h2>
+              <p id="status-message">等待开局…</p>
+            </div>
+            <div class="board-actions">
+              <button type="button" class="action-button action-button--ghost" id="clear-selection">取消选择</button>
+              <button type="button" class="action-button action-button--ghost" id="leave-match-button">离开桌子</button>
+            </div>
+          </div>
+
+          <div class="status-banner status-banner--soft is-hidden" id="return-banner"></div>
+
+          <div class="board-surface">
+            <div class="river-script" aria-hidden="true">
+              <span>楚河</span>
+              <span>汉界</span>
+            </div>
+            <div class="board-grid" id="board" role="grid" aria-label="中国象棋棋盘"></div>
+          </div>
+
+          <p class="board-note" id="board-note">
+            服务器会作为唯一裁判同步整盘状态，双方看到的是同一局。
+          </p>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <p class="panel-kicker">Session</p>
+          <h2>当前状态</h2>
+          <div id="session-content" class="selection-empty">正在初始化会话…</div>
+        </section>
+
+        <section class="panel">
+          <p class="panel-kicker">Selected Piece</p>
+          <h2>棋子属性</h2>
+          <div id="selection-content" class="selection-empty">
+            进入对局后点击任意棋子即可查看属性。
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="panel-kicker">Last Event</p>
+          <h2>最近结算</h2>
+          <p id="event-log" class="event-log">等待玩家入座。</p>
+        </section>
+
+        <section class="panel">
+          <p class="panel-kicker">Rule Snapshot</p>
+          <h2>联网版规则</h2>
+          <ul class="rule-list">
+            <li>桌子数量固定，所有玩家都在同一个大厅里看同一批桌子。</li>
+            <li>每张桌子仅允许两位玩家入座，双方都点准备后才会开局。</li>
+            <li>开局时随机决定谁执红，执红的一方先手。</li>
+            <li>对局结束后会自动清桌，并把双方送回大厅主页。</li>
+            <li>棋局逻辑仍沿用原本的反杀、反叛与先不应将规则。</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <p class="panel-kicker">Project Links</p>
+          <h2>项目入口</h2>
+          <ul class="link-list">
+            <li><a href="https://xiangqi.dimstar.me/" target="_blank" rel="noreferrer">在线演示</a></li>
+            <li><a href="https://github.com/ArcueidBrunestudII/counterkill-rebellion-xiangqi" target="_blank" rel="noreferrer">GitHub 源码</a></li>
+            <li><a href="https://dimstar.me/" target="_blank" rel="noreferrer">联系作者</a></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <p class="panel-kicker">Credits</p>
+          <h2>许可与署名</h2>
+          <ul class="meta-list">
+            <li>原创代码：AGPL-3.0-or-later</li>
+            <li>棋盘与棋子素材：Kadagaden/chess-pieces</li>
+            <li>素材许可：CC BY 4.0</li>
+          </ul>
+          <p class="credit-note">
+            本项目与原始美术素材作者没有官方关联。素材许可文件可在
+            <a href="./assets/xiangqi-gmchess/LICENSE-CC-BY-4.0.txt" target="_blank" rel="noreferrer">LICENSE-CC-BY-4.0.txt</a>
+            查看。
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>
